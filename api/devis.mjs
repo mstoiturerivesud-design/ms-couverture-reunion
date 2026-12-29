@@ -1,3 +1,4 @@
+import { getCache } from '@vercel/functions';
 import { send } from '@vercel/queue';
 import { createHash } from 'node:crypto';
 
@@ -14,6 +15,11 @@ export async function POST(request) {
   let input;
   try { input = await request.json(); } catch { return reply(400); }
   if (!input || input._honey || !/^[a-f0-9-]{36}$/i.test(input.reference || '')) return reply(400);
+  const receipt = 'delivered-' + input.reference;
+  if (input.delivered === true) {
+    await getCache().set(receipt, true, { ttl: 86400 });
+    return reply(200,true);
+  }
   const fieldsData = {};
   for (const key of fields) {
     const value = input[key] ?? '';
@@ -23,8 +29,8 @@ export async function POST(request) {
   if (!fieldsData.nom || !fieldsData.telephone) return reply(400);
   const key = createHash('sha256').update(JSON.stringify([input.reference,fieldsData])).digest('hex');
   try {
-    await send('devis974', { ...fieldsData, reference:key.slice(0,12) }, {
-      retentionSeconds:86400, idempotencyKey:key
+    await send('devis974', { ...fieldsData, reference:input.reference }, {
+      delaySeconds:600, retentionSeconds:86400, idempotencyKey:key
     });
     return reply(202,true);
   } catch {

@@ -92,7 +92,7 @@
  .devis-lieu {grid-template-columns:minmax(0,1fr);gap:10px}
 }
 @media(max-width:359px){.devis-paire {grid-template-columns:minmax(0,1fr)}}
-#demande-devis .envoi[hidden] {display:none}
+#demande-devis > [hidden] {display:none}
 #etat-envoi:focus {outline:2px solid #006d77;outline-offset:2px}
 </style>
 </head>
@@ -218,6 +218,11 @@
     clearTimeout(slow);
     clearTimeout(timeout);
     busy = false;
+    document.querySelector('.devis-rapide h1').textContent = 'Devis gratuit';
+    document.querySelector('.devis-rapide > p').hidden = false;
+    for (const element of form.children) {
+      if (element !== phoneHint) element.hidden = false;
+    }
     button.hidden = false;
     button.disabled = false;
     button.textContent = label;
@@ -284,11 +289,38 @@
     clearTimeout(timeout);
     request = null;
     button.hidden = true;
-    status.textContent = '✓ Merci ! Votre demande est enregistrée. Nous vous rappellerons.';
+    status.textContent = '✓ Merci ! Nous avons bien enregistré votre demande et nous vous rappellerons.';
     reveal();
     const destination = next.origin === location.origin && next.pathname === '/merci.html'
       ? next.pathname + next.search : '/merci.html';
-    redirect = setTimeout(() => location.replace(destination), 1600);
+    // Afficher le reçu immédiatement. Le navigateur peut terminer l’envoi après fermeture.
+    data.set('reference', reference);
+    const deliver = async () => {
+      try {
+        const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+          method:'POST', body:data, keepalive:true, headers:{Accept:'application/json'}
+        });
+        if (!response.ok || ![true,'true'].includes((await response.json()).success)) return;
+        await fetch('/api/devis', {method:'POST', keepalive:true,
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({reference, delivered:true})});
+      } catch { /* La file Vercel reste chargée de la reprise. */ }
+    };
+    const delivery = deliver();
+    for (const element of form.children) {
+      if (element !== status) element.hidden = true;
+    }
+    document.querySelector('.devis-rapide h1').textContent = 'Demande enregistrée';
+    document.querySelector('.devis-rapide > p').hidden = true;
+    const home = document.createElement('a');
+    home.href = '/';
+    home.textContent = 'Retour à l’accueil';
+    status.append(document.createElement('br'), home);
+    reveal();
+    redirect = setTimeout(async () => {
+      await delivery;
+      if (busy) location.replace(destination);
+    }, 1600);
   });
   window.addEventListener('pagehide', () => {
     clearTimeout(redirect);
