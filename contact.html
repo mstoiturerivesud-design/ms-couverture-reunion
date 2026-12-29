@@ -39,11 +39,8 @@
 .devis-direct {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start;padding-block:38px 12px}
 .devis-rapide h1 {margin:0;color:#12322f;font:700 clamp(2rem,4vw,3rem)/1.1 Fraunces,Georgia,serif}
 .devis-rapide>p {margin:10px 0 20px;line-height:1.4}
-.devis-infos,.devis-options {display:grid;gap:16px;min-width:0}
+.devis-infos {display:grid;gap:16px;min-width:0}
 .devis-rapide,.devis-rapide .form>* {min-width:0}
-#precisions {border-block:1px solid #12322f30}
-#precisions summary {padding:13px 0;font-weight:700;color:#165959;cursor:pointer}
-.devis-options {padding:4px 0 16px}
 #demande-devis .form-note {font-size:.875rem;line-height:1.4}
 #demande-devis input,#demande-devis select,#demande-devis textarea {font-size:16px;min-width:0}
 @media(max-width:850px){
@@ -60,13 +57,9 @@
 #demande-devis .envoi {font:700 1rem Outfit,system-ui,sans-serif;cursor:pointer;border:none}
 #demande-devis .envoi:disabled {cursor:progress}
 #demande-devis .form-note {color:#52645f}
-#precisions summary {list-style:none;display:flex;align-items:center;justify-content:space-between;padding:10px 0}
-#precisions summary::-webkit-details-marker {display:none}
-#precisions summary:after {content:"+";font:500 1.5rem/1 system-ui}
-#precisions[open] summary:after {content:"−"}
-#fuite {padding:12px 16px;background:#ffead6;color:#783110;border-left:4px solid #c24c16;border-radius:6px}
-#fuite a,.devis-local a {font-weight:700;text-decoration:underline;text-underline-offset:3px}
-#fuite a {display:block;padding:6px 0}
+#appel-urgent {padding:12px 16px;background:#ffead6;color:#783110;border-left:4px solid #c24c16;border-radius:6px}
+#appel-urgent a,.devis-local a {font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#appel-urgent a {display:block;padding:6px 0}
 .devis-infos {border-radius:18px;overflow:hidden;background:#fff;border:1px solid #dfe5df;gap:0}
 .appel-direct {padding:42px 28px 30px;background:linear-gradient(0deg,#0b302ff5,#133d3977),url('/assets/accueil-toiture-974-768.webp') center/cover;color:#fff}
 .devis-infos h2 {margin:0;line-height:1.25;font-size:1.25rem}
@@ -89,6 +82,16 @@
  #demande-devis .form-note {font-size:.82rem}
  .devis-direct {padding-top:16px}
 }
+.devis-paire {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#demande-devis textarea {min-height:74px}
+#demande-devis {grid-template-columns:minmax(0,1fr)}
+#demande-devis label {grid-template-columns:minmax(0,1fr)}
+@media(max-width:560px){
+ #demande-devis :is(input,textarea,select) {padding:10px;min-height:44px}
+ #demande-devis label {gap:4px}
+ .devis-lieu {grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+}
+@media(max-width:359px){.devis-paire {grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -99,19 +102,39 @@
 <section class="container devis-direct">
 <div class="devis-rapide">
 <h1>Devis gratuit</h1>
-<p>Laissez vos coordonnées, nous vous rappelons.</p>
-<form id="demande-devis" class="form" action="https://formsubmit.co/couvreurlareunion@gmail.com" method="POST"><input type="hidden" name="_subject" value="Nouvelle demande de devis — couvreur974.fr"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://couvreur974.fr/merci.html"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><label>Nom<input name="nom" autocomplete="name" required></label><label>Téléphone<input name="telephone" type="tel" autocomplete="tel" required></label>
-<label class="niveau"><span>Niveau d’urgence <small>(facultatif)</small></span>
-<select name="urgence" id="urgence">
+<p>Seuls le nom et le téléphone sont obligatoires.</p>
+<form id="demande-devis" class="form" action="https://formsubmit.co/couvreurlareunion@gmail.com" method="POST"><input type="hidden" name="_subject" value="Nouvelle demande de devis — couvreur974.fr"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://couvreur974.fr/merci.html"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><div class="devis-paire">
+<label>Nom<input name="nom" autocomplete="name" required></label>
+<label>Téléphone<input name="telephone" type="tel" autocomplete="tel" required></label>
+</div>
+<label>Votre besoin<select name="besoin">
+<option value="">Choisir un besoin</option>
+<option>Fuite ou infiltration</option>
+<option>Tôle soulevée ou arrachée</option>
+<option>Vis ou boulons desserrés</option>
+<option>Vis ou boulons manquants</option>
+<option>Tôle rouillée ou percée</option>
+<option>Réparation après cyclone</option>
+<option>Travaux d’étanchéité</option>
+<option value="Peinture toiture tôle">Peinture de toiture en tôle</option>
+<option value="Nettoyage toiture">Nettoyage de toiture</option>
+<option value="Ravalement façade">Ravalement de façade</option>
+<option>Autre demande</option>
+</select></label>
+<label>Niveau d’urgence<select name="urgence" id="urgence">
 <option value="">Choisir un niveau</option>
 <option>Non urgent — à planifier</option>
-<option>Assez urgent — quelques jours</option>
+<option>Dans les prochains jours</option>
 <option>Urgent — dès que possible</option>
-<option value="Urgence immédiate — fuite active">Fuite active — urgence immédiate</option>
+<option>Urgence immédiate</option>
 </select></label>
-<div id="fuite" role="status" hidden>En cas de fuite active, privilégiez l’appel. <a href="tel:+262262077645">Appeler le 02 62 07 76 45</a></div>
-<details id="precisions"><summary>Ajouter des précisions</summary>
-<div class="devis-options"><label>Adresse e-mail<input type="email" name="email" autocomplete="email"></label><label>Commune<input name="commune" placeholder="Ex. Saint-Paul"></label><label>Besoin<select name="besoin"><option>À préciser par téléphone</option><option>Peinture toiture tôle</option><option>Étanchéité ou fuite</option><option>Resserrage de boulons</option><option>Nettoyage toiture</option><option>Ravalement façade</option><option>Autre demande</option></select></label><label>Message (facultatif)<textarea name="message" placeholder="Décrivez votre besoin en quelques mots…"></textarea></label></div></details><div id="etat-envoi" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="appel-urgent" role="status" hidden>Pour une urgence immédiate, privilégiez l’appel. <a href="tel:+262262077645">Appeler le 02 62 07 76 45</a></div>
+<div class="devis-paire devis-lieu">
+<label>Commune<input name="commune" placeholder="Ex. Saint-Paul" autocomplete="address-level2"></label>
+<label>Adresse e-mail<input type="email" name="email" autocomplete="email"></label>
+</div>
+<label>Message<textarea rows="2" name="message" placeholder="Ex. Une tôle bouge quand il y a du vent."></textarea></label>
+<div id="etat-envoi" role="status" aria-live="polite" aria-atomic="true"></div>
 <button class="btn btn-primary envoi" type="submit">Envoyer ma demande</button>
 <p class="form-note">Vos coordonnées servent uniquement à traiter votre demande.</p></form>
 <script>
@@ -121,19 +144,19 @@
   mobileMenu?.querySelector('a[href="#demande-devis"]')?.addEventListener('click', () => {
     mobileMenu.open = false;
   });
+  // Conserver les liens de devis publiés avant le changement des libellés.
+  const previous = new URLSearchParams(location.search).get('besoin');
+  const service = form.elements.namedItem('besoin');
+  if (previous === 'Resserrage de boulons') service.value = 'Vis ou boulons desserrés';
+  if (previous === 'Étanchéité ou fuite') service.value = 'Fuite ou infiltration';
   const urgency = document.getElementById('urgence');
-  const leak = document.getElementById('fuite');
+  const phoneHint = document.getElementById('appel-urgent');
   function showPhone() {
-    leak.hidden = urgency.value !== 'Urgence immédiate — fuite active';
+    phoneHint.hidden = urgency.value !== 'Urgence immédiate';
   }
   urgency.addEventListener('change', showPhone);
   window.addEventListener('pageshow', showPhone);
   showPhone();
-  const details = document.getElementById('precisions');
-  document.addEventListener('DOMContentLoaded', () => {
-    if (form.elements.commune.value || form.elements.besoin.selectedIndex > 0) details.open = true;
-  });
-  details.addEventListener('invalid', () => { details.open = true; }, true);
   const button = form.querySelector('.envoi');
   const status = document.getElementById('etat-envoi');
   const label = button.textContent;
