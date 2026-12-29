@@ -92,6 +92,8 @@
  .devis-lieu {grid-template-columns:minmax(0,1fr);gap:10px}
 }
 @media(max-width:359px){.devis-paire {grid-template-columns:minmax(0,1fr)}}
+#demande-devis .envoi[hidden] {display:none}
+#etat-envoi:focus {outline:2px solid #006d77;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -160,7 +162,7 @@
 <label>Adresse e-mail<input type="email" name="email" autocomplete="email"></label>
 </div>
 <label>Message<textarea rows="2" name="message" placeholder="Ex. Une tôle bouge quand il y a du vent."></textarea></label>
-<div id="etat-envoi" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="etat-envoi" tabindex="-1" role="status" aria-live="polite" aria-atomic="true"></div>
 <button class="btn btn-primary envoi" type="submit">Envoyer ma demande</button>
 <p class="form-note">Vos coordonnées servent uniquement à traiter votre demande.</p></form>
 <script>
@@ -205,14 +207,21 @@
   const button = form.querySelector('.envoi');
   const status = document.getElementById('etat-envoi');
   const label = button.textContent;
-  let busy = false, slow, timeout;
+  let busy = false, slow, timeout, redirect, request;
+  function reveal() {
+    status.focus({preventScroll:true});
+    status.scrollIntoView({block:'center', behavior:'instant'});
+  }
   function reset() {
+    clearTimeout(redirect);
     clearTimeout(slow);
     clearTimeout(timeout);
     busy = false;
+    button.hidden = false;
     button.disabled = false;
     button.textContent = label;
     status.textContent = '';
+    request = null;
   }
   function help(message) {
     const phone = document.createElement('a');
@@ -221,26 +230,67 @@
     status.textContent = message + ' Pour vérifier, appelez le ';
     status.append(phone, '.');
   }
-  // Laisser le navigateur valider les champs et FormSubmit confirmer la réception.
+  // Le contrôle des doublons précède le suivi facultatif sur le formulaire.
   form.addEventListener('submit', event => {
-    if (busy) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
+    if (!busy) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+
+  // Laisser le gestionnaire de consentement préparer _next avant de lire les champs.
+  document.addEventListener('submit', async event => {
+    if (event.target !== form || event.defaultPrevented || busy) return;
+    if (!window.fetch || !window.AbortController || !window.FormData) return;
+    event.preventDefault();
+    const data = new FormData(form);
+    const next = new URL(data.get('_next'), location.href);
+    data.delete('_next');
+    if (data.get('_honey')) {
+      help('Envoi bloqué. Veuillez vérifier les champs.');
+      reveal();
       return;
     }
-    if (event.defaultPrevented) return;
+    const controller = new AbortController();
+    request = controller;
     busy = true;
     button.disabled = true;
     button.textContent = 'Envoi en cours…';
-    status.textContent = 'Gardez cette page ouverte jusqu’à la confirmation. Un seul clic suffit.';
+    status.textContent = 'Envoi en cours. Gardez cette page ouverte, un seul clic suffit.';
+    reveal();
     slow = setTimeout(() => {
-      help('L’envoi prend plus de temps que prévu. Gardez cette page ouverte.');
+      help('En attente de confirmation. Ne renvoyez pas la demande.');
     }, 15000);
-    timeout = setTimeout(() => {
+    timeout = setTimeout(() => controller.abort(), 120000);
+    try {
+      const endpoint = form.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
+      const response = await fetch(endpoint, {
+        method:'POST', body:data, headers:{Accept:'application/json'}, signal:controller.signal
+      });
+      if (!response.ok) throw new Error('HTTP');
+      const result = await response.json();
+      if (result.success !== true && result.success !== 'true') throw new Error('Unconfirmed');
+    } catch {
+      if (request !== controller) return;
       reset();
-      help('Envoi non confirmé. Votre demande a peut-être déjà été reçue.');
-    }, 180000);
-  }, true);
+      help('Envoi non confirmé. Votre demande a peut-être déjà été reçue. Vos informations restent saisies.');
+      reveal();
+      return;
+    }
+    if (request !== controller) return;
+    clearTimeout(slow);
+    clearTimeout(timeout);
+    request = null;
+    button.hidden = true;
+    status.textContent = '✓ Merci ! Votre demande a bien été envoyée. Nous vous rappellerons.';
+    reveal();
+    const destination = next.origin === location.origin && next.pathname === '/merci.html'
+      ? next.pathname + next.search : '/merci.html';
+    redirect = setTimeout(() => location.replace(destination), 1600);
+  });
+  window.addEventListener('pagehide', () => {
+    clearTimeout(redirect);
+    if (request) request.abort();
+  });
   window.addEventListener('pageshow', event => {
     if (event.persisted || !busy) reset();
   });
