@@ -35,20 +35,105 @@
 #etat-envoi:empty {display:none}
 #etat-envoi:not(:empty) {padding:12px 15px}
 #etat-envoi a {text-decoration:underline;color:inherit}
+
+.devis-direct {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start;padding-block:38px 12px}
+.devis-rapide h1 {margin:0;color:#12322f;font:700 clamp(2rem,4vw,3rem)/1.1 Fraunces,Georgia,serif}
+.devis-rapide>p {margin:10px 0 20px;line-height:1.4}
+.devis-infos,.devis-options {display:grid;gap:16px;min-width:0}
+.devis-rapide,.devis-rapide .form>* {min-width:0}
+#precisions {border-block:1px solid #12322f30}
+#precisions summary {padding:13px 0;font-weight:700;color:#165959;cursor:pointer}
+.devis-options {padding:4px 0 16px}
+#demande-devis .form-note {font-size:.875rem;line-height:1.4}
+#demande-devis input,#demande-devis select,#demande-devis textarea {font-size:16px;min-width:0}
+@media(max-width:850px){
+ .devis-direct {grid-template-columns:minmax(0,1fr);padding-top:20px;gap:22px}
+ #demande-devis {gap:11px}
+ .devis-rapide>p {margin:6px 0 16px}
+ .devis-infos .contact-box {padding:20px}
+}
+
+#demande-devis label {line-height:1.35;gap:6px;min-width:0}
+#demande-devis :is(input,textarea,select) {line-height:1.35;font-weight:500;color:#16312f;padding:12px}
+#demande-devis small {font-weight:400;color:#536763;font-size:.9rem}
+#demande-devis :focus-visible, .devis-infos a:focus-visible {outline:3px solid #007477;outline-offset:3px}
+#demande-devis .envoi {font:700 1rem Outfit,system-ui,sans-serif;cursor:pointer;border:none}
+#demande-devis .envoi:disabled {cursor:progress}
+#demande-devis .form-note {color:#52645f}
+#precisions summary {list-style:none;display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+#precisions summary::-webkit-details-marker {display:none}
+#precisions summary:after {content:"+";font:500 1.5rem/1 system-ui}
+#precisions[open] summary:after {content:"−"}
+#fuite {padding:12px 16px;background:#ffead6;color:#783110;border-left:4px solid #c24c16;border-radius:6px}
+#fuite a,.devis-local a {font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#fuite a {display:block;padding:6px 0}
+.devis-infos {border-radius:18px;overflow:hidden;background:#fff;border:1px solid #dfe5df;gap:0}
+.appel-direct {padding:42px 28px 30px;background:linear-gradient(0deg,#0b302ff5,#133d3977),url('/assets/accueil-toiture-974-768.webp') center/cover;color:#fff}
+.devis-infos h2 {margin:0;line-height:1.25;font-size:1.25rem}
+.appel-direct h2 {color:white;font:600 clamp(1.45rem,2.1vw,2rem)/1.2 Fraunces,Georgia,serif}
+.appel-direct a {background:white;color:#114441;margin-top:18px;font-size:1.15rem}
+.devis-local {padding:26px}
+.devis-local a,.conseils summary {color:#125d59}
+.conseils {margin:26px auto 42px;border-top:1px solid #12322f30}
+.conseils summary {cursor:pointer;font-weight:700;padding:16px 0}
+@media(max-width:850px){
+ .devis-direct {width:calc(100% - 32px);max-width:580px}
+ .devis-local,.appel-direct {padding:20px}
+ .devis-rapide>p {font-size:1rem}
+ #demande-devis select {text-overflow:ellipsis}
+ #demande-devis :is(input,textarea,select,button) {scroll-margin-block:110px}
+}
+@media(max-width:560px){
+ .appel-direct {display:none}
+ #demande-devis {gap:10px}
+ #demande-devis .form-note {font-size:.82rem}
+ .devis-direct {padding-top:16px}
+}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
 <nav class="nav"><div class="container nav-inner"><a href="/" class="logo"><div class="logo-mark"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 28L24 8L44 28V42H4V28Z" stroke="#ffbe0b" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 28L24 8L44 28" stroke="#e95d2a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="24" r="3" fill="#e95d2a"/></svg></div><div class="logo-text"><span class="logo-name">Couvreur La Réunion</span><span class="logo-sub">par MS Couverture</span></div></a><ul class="nav-links"><li><a href="/">Accueil</a></li><li><a href="/services.html">Services</a></li><li><a href="/zones.html">Zones</a></li><li><a href="/realisations.html">Réalisations</a></li><li><a href="/urgence-cyclone.html">Urgence cyclone</a></li><li><a class="nav-phone" href="tel:+262262077645" aria-label="Appeler le 02 62 07 76 45">02 62 07 76 45</a></li><li><a aria-current="page" href="#demande-devis" class="nav-cta">Devis gratuit</a></li></ul><details class="mobile-nav"><summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary><div><a href="/">Accueil</a><a href="/services.html">Services</a><a href="/zones.html">Zones</a><a href="/realisations.html">Réalisations</a><a href="/urgence-cyclone.html">Urgence cyclone</a><a aria-current="page" href="#demande-devis" class="mobile-nav-cta">Demander un devis</a></div></details></div></nav>
 
-<header class="page-hero"><div class="container"><div class="section-kicker">Devis couvreur 974</div><h1 class="page-title">Demander un devis gratuit pour votre toiture tôle.</h1><p class="page-lead">Laissez votre nom et votre numéro de téléphone dans le <a href="#demande-devis" style="color:inherit;text-decoration:underline">formulaire de devis</a>. Nous vous rappellerons pour parler de votre toiture.</p></div></header>
-
 <main id="main-content" tabindex="-1">
-<div class="container"><nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Contact et devis</span></nav></div><section class="section contact-section"><div class="container split"><div class="contact-box quote-panel"><h2>Préparer un devis précis</h2><p>MS Couverture intervient autour de Saint-Gilles-les-Bains, Saint-Paul, Saint-Leu, Le Port, La Possession et les communes proches.</p><p><strong>Adresse Réunion :</strong> 48 Rue des Sables, 97434 Saint-Gilles-les-Bains.</p><p>Les demandes envoyées depuis ce site concernent les interventions à La Réunion.</p><p><strong>Assurance décennale :</strong> disponible pour les travaux concernés, attestation présentable avant chantier.</p><ul class="check-list light"><li>Commune et quartier du chantier</li><li>Photos à préparer pour notre échange, si vous en avez</li><li>Type de besoin : peinture, fuite, nettoyage ou façade</li><li>Accès possible autour de la maison</li></ul><div class="contact-actions"><a class="btn btn-light" href="tel:+262262077645">Appeler le 02 62 07 76 45</a><a class="btn btn-ghost light-ghost" href="#demande-devis">Remplir le formulaire</a></div></div><form id="demande-devis" class="form" action="https://formsubmit.co/couvreurlareunion@gmail.com" method="POST"><input type="hidden" name="_subject" value="Nouvelle demande de devis — couvreur974.fr"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://couvreur974.fr/merci.html"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><label>Nom<input name="nom" autocomplete="name" required></label><label>Téléphone<input name="telephone" type="tel" autocomplete="tel" required></label><label>Adresse e-mail (facultatif)<input type="email" name="email" autocomplete="email"></label><label>Commune<input name="commune" placeholder="ex. Saint-Paul, Saint-Leu, La Possession"></label><label>Besoin<select name="besoin"><option>Peinture toiture tôle</option><option>Étanchéité ou fuite</option><option>Resserrage de boulons</option><option>Nettoyage toiture</option><option>Ravalement façade</option><option>Autre demande</option></select></label><label>Message (facultatif)<textarea name="message" placeholder="Décrivez l'état de la toiture, l'urgence, l'accès et les photos disponibles."></textarea></label><p class="form-note">Vos coordonnées servent à traiter votre demande et à vous répondre.</p><div id="etat-envoi" role="status" aria-live="polite" aria-atomic="true"></div>
-<button class="btn btn-primary envoi" type="submit">Envoyer la demande</button></form>
+<section class="container devis-direct">
+<div class="devis-rapide">
+<h1>Devis gratuit</h1>
+<p>Laissez vos coordonnées, nous vous rappelons.</p>
+<form id="demande-devis" class="form" action="https://formsubmit.co/couvreurlareunion@gmail.com" method="POST"><input type="hidden" name="_subject" value="Nouvelle demande de devis — couvreur974.fr"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://couvreur974.fr/merci.html"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><label>Nom<input name="nom" autocomplete="name" required></label><label>Téléphone<input name="telephone" type="tel" autocomplete="tel" required></label>
+<label class="niveau"><span>Niveau d’urgence <small>(facultatif)</small></span>
+<select name="urgence" id="urgence">
+<option value="">Choisir un niveau</option>
+<option>Non urgent — à planifier</option>
+<option>Assez urgent — quelques jours</option>
+<option>Urgent — dès que possible</option>
+<option value="Urgence immédiate — fuite active">Fuite active — urgence immédiate</option>
+</select></label>
+<div id="fuite" role="status" hidden>En cas de fuite active, privilégiez l’appel. <a href="tel:+262262077645">Appeler le 02 62 07 76 45</a></div>
+<details id="precisions"><summary>Ajouter des précisions</summary>
+<div class="devis-options"><label>Adresse e-mail<input type="email" name="email" autocomplete="email"></label><label>Commune<input name="commune" placeholder="Ex. Saint-Paul"></label><label>Besoin<select name="besoin"><option>À préciser par téléphone</option><option>Peinture toiture tôle</option><option>Étanchéité ou fuite</option><option>Resserrage de boulons</option><option>Nettoyage toiture</option><option>Ravalement façade</option><option>Autre demande</option></select></label><label>Message (facultatif)<textarea name="message" placeholder="Décrivez votre besoin en quelques mots…"></textarea></label></div></details><div id="etat-envoi" role="status" aria-live="polite" aria-atomic="true"></div>
+<button class="btn btn-primary envoi" type="submit">Envoyer ma demande</button>
+<p class="form-note">Vos coordonnées servent uniquement à traiter votre demande.</p></form>
 <script>
 (() => {
   const form = document.getElementById('demande-devis');
+  const mobileMenu = document.querySelector('.mobile-nav');
+  mobileMenu?.querySelector('a[href="#demande-devis"]')?.addEventListener('click', () => {
+    mobileMenu.open = false;
+  });
+  const urgency = document.getElementById('urgence');
+  const leak = document.getElementById('fuite');
+  function showPhone() {
+    leak.hidden = urgency.value !== 'Urgence immédiate — fuite active';
+  }
+  urgency.addEventListener('change', showPhone);
+  window.addEventListener('pageshow', showPhone);
+  showPhone();
+  const details = document.getElementById('precisions');
+  document.addEventListener('DOMContentLoaded', () => {
+    if (form.elements.commune.value || form.elements.besoin.selectedIndex > 0) details.open = true;
+  });
+  details.addEventListener('invalid', () => { details.open = true; }, true);
   const button = form.querySelector('.envoi');
   const status = document.getElementById('etat-envoi');
   const label = button.textContent;
@@ -92,9 +177,22 @@
     if (event.persisted || !busy) reset();
   });
 })();
-</script></div></section><section class="section"><div class="container cards"><article class="card"><h3>Pour une peinture toiture</h3><p>Indiquez si la tôle est rouillée, si la peinture farine, la couleur souhaitée et si le toit a déjà été nettoyé récemment.</p></article><article class="card"><h3>Pour une fuite</h3><p>Si vous le souhaitez, précisez la pièce concernée et à quel moment la fuite apparaît, par exemple lors de fortes pluies.</p></article><article class="card"><h3>Pour une visite rapide</h3><p>Précisez la commune, le quartier, l'accès autour de la maison et les horaires possibles pour organiser le passage.</p></article></div></section></main>
+</script>
+</div>
+<aside class="devis-infos">
+<div class="appel-direct">
+<h2>Vous préférez appeler ?</h2>
+<a class="btn" href="tel:+262262077645"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 2-3 2C10 20 4 14 3 6q0-3 2-3Z"/></svg>02 62 07 76 45</a>
+</div>
+<div class="devis-local"><h2>MS Couverture La Réunion</h2>
+<p>48 rue des Sables, 97434 Saint-Gilles-les-Bains</p>
+<p>Nous intervenons notamment à Saint-Paul, Saint-Leu, au Port et à La Possession.</p>
+<a href="/garantie-decennale-couvreur-974.html">Consulter les informations sur la garantie décennale →</a></div>
+</aside>
+</section>
+<details class="container conseils"><summary>Comment préparer la visite du couvreur ?</summary><div class="cards"><article class="card"><h3>Pour une peinture toiture</h3><p>Indiquez si la tôle est rouillée, si la peinture farine, la couleur souhaitée et si le toit a déjà été nettoyé récemment.</p></article><article class="card"><h3>Pour une fuite</h3><p>Si vous le souhaitez, précisez la pièce concernée et à quel moment la fuite apparaît, par exemple lors de fortes pluies.</p></article><article class="card"><h3>Pour une visite rapide</h3><p>Précisez la commune, le quartier, l'accès autour de la maison et les horaires possibles pour organiser le passage.</p></article></div></details></main>
 
-<div class="mobile-action-bar"><a href="tel:+262262077645" aria-label="Appeler le 02 62 07 76 45">Appeler · 02 62 07 76 45</a><a href="#demande-devis">Formulaire de devis</a></div>
+<div class="mobile-action-bar"><a href="tel:+262262077645" aria-label="Appeler le 02 62 07 76 45">Appeler · 02 62 07 76 45</a><a href="#demande-devis">Devis gratuit</a></div>
 <footer><div class="container"><div class="footer-directory"><div><h2>MS Couverture La Réunion</h2><p>Toiture tôle, peinture, entretien et réparation à La Réunion.</p><a class="footer-phone" href="tel:+262262077645">02 62 07 76 45</a></div><nav aria-label="Services de toiture"><h2>Votre toiture</h2><a href="/peinture-toiture-tole-974.html">Peinture de toiture tôle</a><a href="/etancheite-toiture-974.html">Étanchéité</a><a href="/nettoyage-toiture-974.html">Nettoyage et entretien</a><a href="/reparation-fuite-toiture-974.html">Réparation de fuite</a><a href="/services.html">Tous les services</a></nav><nav aria-label="Informations et contact"><h2>Préparer les travaux</h2><a href="/zones.html">Communes et quartiers</a><a href="/realisations.html">Photos de réalisations</a><a href="/garantie-decennale-couvreur-974.html">Assurance décennale</a><a href="#demande-devis">Contact et devis gratuit</a></nav></div><div class="footer-bottom"><div>© 2026 MS Couverture La Réunion</div><div>Basé à Saint-Gilles-les-Bains · Interventions sur toute La Réunion</div></div></div></footer>
 <script src="/ameliorations.js?v=20261012b" defer></script>
 </body>
