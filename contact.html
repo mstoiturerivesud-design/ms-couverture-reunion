@@ -106,8 +106,8 @@
 <h1>Devis gratuit</h1>
 <p>Seuls le nom et le téléphone sont obligatoires.</p>
 <form id="demande-devis" class="form" action="https://formsubmit.co/couvreurlareunion@gmail.com" method="POST"><input type="hidden" name="_subject" value="Nouvelle demande de devis — couvreur974.fr"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://couvreur974.fr/merci.html"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><div class="devis-paire">
-<label>Nom<input name="nom" autocomplete="name" required></label>
-<label>Téléphone<input name="telephone" type="tel" autocomplete="tel" required></label>
+<label>Nom<input name="nom" maxlength="254" autocomplete="name" required></label>
+<label>Téléphone<input name="telephone" maxlength="254" type="tel" autocomplete="tel" required></label>
 </div>
 <label>Votre besoin<select name="besoin">
 <option value="">Choisir un besoin</option>
@@ -159,12 +159,12 @@
 <option>Sainte-Suzanne</option>
 <option>Salazie</option>
 </select></label>
-<label>Adresse e-mail<input type="email" name="email" autocomplete="email"></label>
+<label>Adresse e-mail<input type="email" name="email" maxlength="254" autocomplete="email"></label>
 </div>
-<label>Message<textarea rows="2" name="message" placeholder="Ex. Une tôle bouge quand il y a du vent."></textarea></label>
+<label>Message<textarea rows="2" name="message" maxlength="5000" placeholder="Ex. Une tôle bouge quand il y a du vent."></textarea></label>
 <div id="etat-envoi" tabindex="-1" role="status" aria-live="polite" aria-atomic="true"></div>
 <button class="btn btn-primary envoi" type="submit">Envoyer ma demande</button>
-<p class="form-note">Vos coordonnées servent uniquement à traiter votre demande.</p></form>
+<p class="form-note">Vos coordonnées servent à traiter votre demande. Elles restent dans la file d’envoi de Vercel pendant 24 h maximum.</p></form>
 <script>
 (() => {
   const form = document.getElementById('demande-devis');
@@ -207,6 +207,7 @@
   const button = form.querySelector('.envoi');
   const status = document.getElementById('etat-envoi');
   const label = button.textContent;
+  const reference = window.crypto.randomUUID?.();
   let busy = false, slow, timeout, redirect, request;
   function reveal() {
     status.focus({preventScroll:true});
@@ -240,7 +241,7 @@
   // Laisser le gestionnaire de consentement préparer _next avant de lire les champs.
   document.addEventListener('submit', async event => {
     if (event.target !== form || event.defaultPrevented || busy) return;
-    if (!window.fetch || !window.AbortController || !window.FormData) return;
+    if (!reference || !window.fetch || !window.AbortController || !window.FormData) return;
     event.preventDefault();
     const data = new FormData(form);
     const next = new URL(data.get('_next'), location.href);
@@ -259,12 +260,14 @@
     reveal();
     slow = setTimeout(() => {
       help('En attente de confirmation. Ne renvoyez pas la demande.');
-    }, 15000);
-    timeout = setTimeout(() => controller.abort(), 120000);
+    }, 7000);
+    timeout = setTimeout(() => controller.abort(), 25000);
     try {
-      const endpoint = form.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
-      const response = await fetch(endpoint, {
-        method:'POST', body:data, headers:{Accept:'application/json'}, signal:controller.signal
+      const response = await fetch('/api/devis', {
+        method:'POST',
+        body: JSON.stringify({...Object.fromEntries(data), reference}),
+        headers:{Accept:'application/json','Content-Type':'application/json'},
+        signal:controller.signal
       });
       if (!response.ok) throw new Error('HTTP');
       const result = await response.json();
@@ -281,7 +284,7 @@
     clearTimeout(timeout);
     request = null;
     button.hidden = true;
-    status.textContent = '✓ Merci ! Votre demande a bien été envoyée. Nous vous rappellerons.';
+    status.textContent = '✓ Merci ! Votre demande est enregistrée. Nous vous rappellerons.';
     reveal();
     const destination = next.origin === location.origin && next.pathname === '/merci.html'
       ? next.pathname + next.search : '/merci.html';
