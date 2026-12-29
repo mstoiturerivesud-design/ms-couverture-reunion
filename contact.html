@@ -26,8 +26,40 @@
 <meta name="twitter:image" content="https://couvreur974.fr/assets/home-hero-toiture-974.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"RoofingContractor","@id":"https://couvreur974.fr/#entreprise","name":"MS Couverture La Réunion","alternateName":"Couvreur La Réunion","url":"https://couvreur974.fr/","email":"couvreurlareunion@gmail.com","telephone":"+262262077645","image":"https://couvreur974.fr/assets/home-hero-toiture-974.jpg","address":{"@type":"PostalAddress","streetAddress":"48 Rue des Sables","addressLocality":"Saint-Gilles-les-Bains","addressRegion":"La Réunion","postalCode":"97434","addressCountry":"FR"},"areaServed":{"@type":"AdministrativeArea","name":"La Réunion"},"description":"Entretien, peinture et réparation de toiture tôle à La Réunion, selon le projet et les disponibilités."},{"@type":"WebSite","@id":"https://couvreur974.fr/#site","url":"https://couvreur974.fr/","name":"MS Couverture La Réunion","inLanguage":"fr-FR","publisher":{"@id":"https://couvreur974.fr/#entreprise"}},{"@type":"ContactPage","@id":"https://couvreur974.fr/contact.html#page","url":"https://couvreur974.fr/contact.html","name":"Devis gratuit couvreur 974 - Toiture tôle La Réunion","description":"Demandez un devis couvreur 974 pour peinture toiture tôle, fuite, étanchéité, nettoyage ou ravalement à Saint-Gilles, Saint-Paul et sur toute l’île.","inLanguage":"fr-FR","isPartOf":{"@id":"https://couvreur974.fr/#site"},"about":{"@id":"https://couvreur974.fr/#entreprise"},"breadcrumb":{"@id":"https://couvreur974.fr/contact.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://couvreur974.fr/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://couvreur974.fr/"},{"@type":"ListItem","position":2,"name":"Contact et devis","item":"https://couvreur974.fr/contact.html"}]}]}</script>
 <style>
-.devis-direct{display:grid;grid-template-columns:minmax(0,680px) minmax(290px,1fr);gap:30px;align-items:start;padding-block:22px 10px}
-.devis-infos{position:sticky;top:104px}
+#demande-devis {scroll-margin-top:100px}
+#demande-devis .envoi:disabled {opacity:1;cursor:progress;background:#18585c;color:white}
+.envoi:disabled::before {content:"";display:inline-block;width:1em;height:1em;border:2px solid #ffffff70;border-top-color:white;border-radius:50%;animation:rotation-envoi .85s linear infinite}
+@keyframes rotation-envoi {to {transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce) {.envoi:disabled::before {animation:none}}
+#etat-envoi {grid-column:1/-1;color:#154847;background:#e6f4f1;border-radius:10px;font-size:1rem;line-height:1.45}
+#etat-envoi:empty {display:none}
+#etat-envoi:not(:empty) {padding:12px 15px}
+#etat-envoi a {text-decoration:underline;color:inherit}
+
+.devis-direct {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start;padding-block:38px 12px}
+.devis-rapide h1 {margin:0;color:#12322f;font:700 clamp(2rem,4vw,3rem)/1.1 Fraunces,Georgia,serif}
+.devis-rapide>p {margin:10px 0 20px;line-height:1.4}
+.devis-infos {display:grid;gap:16px;min-width:0}
+.devis-rapide,.devis-rapide .form>* {min-width:0}
+#demande-devis .form-note {font-size:.875rem;line-height:1.4}
+#demande-devis input,#demande-devis select,#demande-devis textarea {font-size:16px;min-width:0}
+@media(max-width:850px){
+ .devis-direct {grid-template-columns:minmax(0,1fr);padding-top:20px;gap:22px}
+ #demande-devis {gap:11px}
+ .devis-rapide>p {margin:6px 0 16px}
+ .devis-infos .contact-box {padding:20px}
+}
+
+#demande-devis label {line-height:1.35;gap:6px;min-width:0}
+#demande-devis :is(input,textarea,select) {line-height:1.35;font-weight:500;color:#16312f;padding:12px}
+#demande-devis small {font-weight:400;color:#536763;font-size:.9rem}
+#demande-devis :focus-visible, .devis-infos a:focus-visible {outline:3px solid #007477;outline-offset:3px}
+#demande-devis .envoi {font:700 1rem Outfit,system-ui,sans-serif;cursor:pointer;border:none}
+#demande-devis .envoi:disabled {cursor:progress}
+#demande-devis .form-note {color:#52645f}
+#appel-urgent {padding:12px 16px;background:#ffead6;color:#783110;border-left:4px solid #c24c16;border-radius:6px}
+#appel-urgent a,.devis-local a {font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#appel-urgent a {display:block;padding:6px 0}
 .devis-infos {border-radius:18px;overflow:hidden;background:#fff;border:1px solid #dfe5df;gap:0}
 .appel-direct {padding:42px 28px 30px;background:linear-gradient(0deg,#0b302ff5,#133d3977),url('/assets/accueil-toiture-974-768.webp') center/cover;color:#fff}
 .devis-infos h2 {margin:0;line-height:1.25;font-size:1.25rem}
@@ -37,45 +69,259 @@
 .devis-local a,.conseils summary {color:#125d59}
 .conseils {margin:26px auto 42px;border-top:1px solid #12322f30}
 .conseils summary {cursor:pointer;font-weight:700;padding:16px 0}
-
-.devis-rapide{min-width:0;scroll-margin-top:95px}
-.devis-rapide h1{font-size:clamp(1.45rem,3vw,2rem);margin:0 0 10px}
-.devis-rapide iframe{width:100%;height:1550px;display:block;border:0;border-radius:16px;scroll-margin-top:90px}
-.devis-rapide .btn{display:none}
-.devis-rapide p{font-size:.9rem;line-height:1.45;margin:10px 0}
-.devis-rapide p a,.devis-local a{text-decoration:underline;color:#125d59;font-weight:700}
-@media(max-width:900px){
-.devis-direct{grid-template-columns:minmax(0,1fr);max-width:680px;width:calc(100% - 24px);padding-top:12px;gap:12px}
-.devis-infos{position:static}.appel-direct{display:none}.devis-local{padding:18px}
-.devis-rapide .btn{display:flex;width:100%;margin-bottom:10px}
-.devis-rapide iframe{height:1640px}
+@media(max-width:850px){
+ .devis-direct {width:calc(100% - 32px);max-width:580px}
+ .devis-local,.appel-direct {padding:20px}
+ .devis-rapide>p {font-size:1rem}
+ #demande-devis select {text-overflow:ellipsis}
+ #demande-devis :is(input,textarea,select,button) {scroll-margin-block:110px}
 }
+@media(max-width:560px){
+ .appel-direct {display:none}
+ #demande-devis {gap:10px}
+ #demande-devis .form-note {font-size:.82rem}
+ .devis-direct {padding-top:16px}
+}
+.devis-paire {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#demande-devis textarea {min-height:74px}
+#demande-devis {grid-template-columns:minmax(0,1fr)}
+#demande-devis label {grid-template-columns:minmax(0,1fr)}
+@media(max-width:560px){
+ #demande-devis :is(input,textarea,select) {padding:10px;min-height:44px}
+ #demande-devis label {gap:4px}
+ .devis-lieu {grid-template-columns:minmax(0,1fr);gap:10px}
+}
+@media(max-width:359px){.devis-paire {grid-template-columns:minmax(0,1fr)}}
+#demande-devis > [hidden] {display:none}
+#etat-envoi:focus {outline:2px solid #006d77;outline-offset:2px}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
-<nav class="nav"><div class="container nav-inner"><a href="/" class="logo"><div class="logo-mark"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 28L24 8L44 28V42H4V28Z" stroke="#ffbe0b" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 28L24 8L44 28" stroke="#e95d2a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="24" r="3" fill="#e95d2a"/></svg></div><div class="logo-text"><span class="logo-name">Couvreur La Réunion</span><span class="logo-sub">par MS Couverture</span></div></a><ul class="nav-links"><li><a href="/">Accueil</a></li><li><a href="/services.html">Services</a></li><li><a href="/zones.html">Zones</a></li><li><a href="/realisations.html">Réalisations</a></li><li><a href="/urgence-cyclone.html">Urgence cyclone</a></li><li><a class="nav-phone" href="tel:+262262077645" aria-label="Appeler le 02 62 07 76 45">02 62 07 76 45</a></li><li><a aria-current="page" href="#devis" class="nav-cta">Devis gratuit</a></li></ul><details class="mobile-nav"><summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary><div><a href="/">Accueil</a><a href="/services.html">Services</a><a href="/zones.html">Zones</a><a href="/realisations.html">Réalisations</a><a href="/urgence-cyclone.html">Urgence cyclone</a><a aria-current="page" href="#devis" class="mobile-nav-cta">Demander un devis</a></div></details></div></nav>
+<nav class="nav"><div class="container nav-inner"><a href="/" class="logo"><div class="logo-mark"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 28L24 8L44 28V42H4V28Z" stroke="#ffbe0b" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 28L24 8L44 28" stroke="#e95d2a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="24" r="3" fill="#e95d2a"/></svg></div><div class="logo-text"><span class="logo-name">Couvreur La Réunion</span><span class="logo-sub">par MS Couverture</span></div></a><ul class="nav-links"><li><a href="/">Accueil</a></li><li><a href="/services.html">Services</a></li><li><a href="/zones.html">Zones</a></li><li><a href="/realisations.html">Réalisations</a></li><li><a href="/urgence-cyclone.html">Urgence cyclone</a></li><li><a class="nav-phone" href="tel:+262262077645" aria-label="Appeler le 02 62 07 76 45">02 62 07 76 45</a></li><li><a aria-current="page" href="#demande-devis" class="nav-cta">Devis gratuit</a></li></ul><details class="mobile-nav"><summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary><div><a href="/">Accueil</a><a href="/services.html">Services</a><a href="/zones.html">Zones</a><a href="/realisations.html">Réalisations</a><a href="/urgence-cyclone.html">Urgence cyclone</a><a aria-current="page" href="#demande-devis" class="mobile-nav-cta">Demander un devis</a></div></details></div></nav>
 
 <main id="main-content" tabindex="-1">
 <section class="container devis-direct">
-<div class="devis-rapide" id="devis">
-<h1>Contacter un couvreur à La Réunion</h1>
-<a class="btn btn-primary" href="tel:+262262077645">Appeler le 02 62 07 76 45</a>
-<iframe title="Demande de devis toiture" src="https://docs.google.com/forms/d/e/1FAIpQLSeqFMvd91La74WGrBRJHltkENNbaRp8BEWCEacaDTITijeekg/viewform?embedded=true&amp;hl=fr" referrerpolicy="no-referrer"></iframe>
-<p><a href="https://docs.google.com/forms/d/e/1FAIpQLSeqFMvd91La74WGrBRJHltkENNbaRp8BEWCEacaDTITijeekg/viewform?hl=fr" target="_blank" rel="noopener noreferrer">Ouvrir le formulaire en plein écran</a></p>
-<p>Google Forms enregistre vos réponses pour permettre à MS Couverture La Réunion de vous rappeler au sujet de votre demande.</p>
+<div class="devis-rapide">
+<h1>Devis gratuit</h1>
+<a class="btn btn-primary" style="width:100%;margin-top:12px" href="tel:+262262077645">Appeler le 02 62 07 76 45</a>
+<p>Seuls le nom et le téléphone sont obligatoires.</p>
+<form id="demande-devis" class="form" action="/api/devis974" method="POST"><input type="hidden" name="_next" value="https://couvreur974.fr/merci.html"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><div class="devis-paire">
+<label>Nom<input name="nom" maxlength="100" autocomplete="name" required></label>
+<label>Téléphone<input name="telephone" maxlength="32" minlength="6" pattern="(?=(?:\D*\d){6})[0-9+\-.\(\) ]{6,32}" title="Indiquez un numéro de téléphone avec au moins 6 chiffres" type="tel" autocomplete="tel" required></label>
+</div>
+<label>Votre besoin<select name="besoin">
+<option value="">Choisir un besoin</option>
+<option>Fuite ou infiltration</option>
+<option>Tôle soulevée ou arrachée</option>
+<option>Vis ou boulons desserrés</option>
+<option>Vis ou boulons manquants</option>
+<option>Tôle rouillée ou percée</option>
+<option>Réparation après cyclone</option>
+<option>Travaux d’étanchéité</option>
+<option value="Peinture toiture tôle">Peinture de toiture en tôle</option>
+<option value="Nettoyage toiture">Nettoyage de toiture</option>
+<option value="Ravalement façade">Ravalement de façade</option>
+<option>Autre demande</option>
+</select></label>
+<label>Niveau d’urgence<select name="urgence" id="urgence">
+<option value="">Choisir un niveau</option>
+<option>Non urgent — à planifier</option>
+<option>Dans les prochains jours</option>
+<option>Urgent — dès que possible</option>
+<option>Urgence immédiate</option>
+</select></label>
+<div id="appel-urgent" role="status" hidden>Pour une urgence immédiate, privilégiez l’appel. <a href="tel:+262262077645">Appeler le 02 62 07 76 45</a></div>
+<div class="devis-paire devis-lieu">
+<label>Commune<select name="commune" autocomplete="address-level2">
+<option value="">Choisir une commune</option>
+<option>Bras-Panon</option>
+<option>Cilaos</option>
+<option>Entre-Deux</option>
+<option>L'Étang-Salé</option>
+<option>La Plaine-des-Palmistes</option>
+<option>La Possession</option>
+<option>Le Port</option>
+<option>Le Tampon</option>
+<option>Les Avirons</option>
+<option>Les Trois-Bassins</option>
+<option>Petite-Île</option>
+<option>Saint-André</option>
+<option>Saint-Benoît</option>
+<option>Saint-Denis</option>
+<option>Saint-Joseph</option>
+<option>Saint-Leu</option>
+<option>Saint-Louis</option>
+<option>Saint-Paul</option>
+<option>Saint-Philippe</option>
+<option>Saint-Pierre</option>
+<option>Sainte-Marie</option>
+<option>Sainte-Rose</option>
+<option>Sainte-Suzanne</option>
+<option>Salazie</option>
+</select></label>
+<label>E-mail (facultatif)<input type="email" name="email" maxlength="254" autocomplete="email"></label>
+</div>
+<label>Message (facultatif)<textarea rows="2" name="message" maxlength="5000" placeholder="Ex. Une tôle bouge quand il y a du vent."></textarea></label>
+<div id="etat-envoi" tabindex="-1" role="status" aria-live="polite" aria-atomic="true"></div>
+<button class="btn btn-primary envoi" type="submit">Envoyer ma demande</button>
+<p class="form-note">Vos coordonnées servent à traiter votre demande.</p></form>
 <script>
 (() => {
-  const box = document.getElementById('devis');
-  const frame = box.querySelector('iframe');
-  let loaded = false;
-  frame.addEventListener('load', () => {
-    if (loaded && frame.getBoundingClientRect().top < 0) frame.scrollIntoView({block:'start'});
-    loaded = true;
+  const form = document.getElementById('demande-devis');
+  const mobileMenu = document.querySelector('.mobile-nav');
+  mobileMenu?.querySelector('a[href="#demande-devis"]')?.addEventListener('click', () => {
+    mobileMenu.open = false;
   });
-  const menu = document.querySelector('.mobile-nav');
-  menu?.querySelector('a[href="#devis"]')?.addEventListener('click', () => { menu.open = false; });
-  if (location.hash === '#demande-devis') box.scrollIntoView();
+  // Conserver les liens de devis publiés avant le changement des libellés.
+  const previous = new URLSearchParams(location.search).get('besoin');
+  const service = form.elements.namedItem('besoin');
+  if (previous === 'Resserrage de boulons') service.value = 'Vis ou boulons desserrés';
+  if (previous === 'Étanchéité ou fuite') service.value = 'Fuite ou infiltration';
+  // Accepter aussi les anciennes URL qui indiquent un quartier.
+  document.addEventListener('DOMContentLoaded', () => {
+    const field = form.elements.namedItem('commune');
+    const raw = new URLSearchParams(location.search).get('commune');
+    if (!raw || field.value || raw.length > 150) return;
+    const key = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z]/g, '').replace(/^l(?=etang)|^(les|le|la)/, '');
+    const areas = {
+      'Saint-Paul': ['Saint-Gilles', 'Saint-Gilles-les-Bains', 'Saint-Gilles-les-Hauts',
+        'La Saline', 'La Saline-les-Bains', 'Ermitage-les-Bains', 'Hermitage-les-Bains',
+        'Boucan Canot', 'Plateau Caillou', 'Bois de Nèfles Saint-Paul', 'Le Guillaume'],
+      'Saint-Leu': ['Piton Saint-Leu', 'La Chaloupe Saint-Leu'],
+      "L'Étang-Salé": ['Étang-Salé-les-Bains', 'Étang-Salé-les-Hauts'],
+      'Saint-Louis': ['La Rivière Saint-Louis']
+    };
+    const match = [...field.options].find(option => option.value &&
+      [option.value, ...(areas[option.value] || [])].some(name => key(name) === key(raw)));
+    if (match) field.value = match.value;
+  });
+  const urgency = document.getElementById('urgence');
+  const phoneHint = document.getElementById('appel-urgent');
+  function showPhone() {
+    phoneHint.hidden = urgency.value !== 'Urgence immédiate';
+  }
+  urgency.addEventListener('change', showPhone);
+  window.addEventListener('pageshow', showPhone);
+  showPhone();
+  const button = form.querySelector('.envoi');
+  const status = document.getElementById('etat-envoi');
+  const label = button.textContent;
+  let reference = window.crypto?.randomUUID?.();
+  form.addEventListener('input', () => { if (!busy) reference = window.crypto?.randomUUID?.(); });
+  let busy = false, slow, timeout, redirect, request;
+  function reveal() {
+    status.focus({preventScroll:true});
+    status.scrollIntoView({block:'center', behavior:'instant'});
+  }
+  function reset() {
+    clearTimeout(redirect);
+    clearTimeout(slow);
+    clearTimeout(timeout);
+    form.querySelectorAll('input,textarea,select').forEach(el => el.disabled = false);
+    busy = false;
+    document.querySelector('.devis-rapide h1').textContent = 'Devis gratuit';
+    document.querySelector('.devis-rapide > p').hidden = false;
+    for (const element of form.children) {
+      if (element !== phoneHint) element.hidden = false;
+    }
+    button.hidden = false;
+    button.disabled = false;
+    button.textContent = label;
+    status.textContent = '';
+    request = null;
+  }
+  function help(message) {
+    const phone = document.createElement('a');
+    phone.href = 'tel:+262262077645';
+    phone.textContent = '02 62 07 76 45';
+    status.textContent = message + ' Pour vérifier, appelez le ';
+    status.append(phone, '.');
+  }
+  // Le contrôle des doublons précède le suivi facultatif sur le formulaire.
+  form.addEventListener('submit', event => {
+    if (!busy) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+
+  // Laisser le gestionnaire de consentement préparer _next avant de lire les champs.
+  document.addEventListener('submit', async event => {
+    if (event.target !== form || event.defaultPrevented || busy) return;
+    if (!window.fetch || !window.AbortController || !window.FormData) return;
+    event.preventDefault();
+    const data = new FormData(form);
+    const next = new URL(data.get('_next'), location.href);
+    data.delete('_next');
+    if (data.get('_honey')) {
+      help('Envoi bloqué. Veuillez vérifier les champs.');
+      reveal();
+      return;
+    }
+    const controller = new AbortController();
+    request = controller;
+    form.querySelectorAll('input,textarea,select').forEach(el => el.disabled = true);
+    busy = true;
+    button.disabled = true;
+    button.textContent = 'Envoi en cours…';
+    status.textContent = 'Envoi en cours. Gardez cette page ouverte, un seul clic suffit.';
+    reveal();
+    slow = setTimeout(() => {
+      help('En attente de confirmation. Ne renvoyez pas la demande.');
+    }, 7000);
+    timeout = setTimeout(() => controller.abort(), 28000);
+    try {
+      if (reference) data.set('reference', reference);
+      const response = await fetch(form.action, {
+        method:'POST', body:new URLSearchParams(data), headers:{Accept:'application/json'}, signal:controller.signal
+      });
+      if (!response.ok) throw new Error('HTTP');
+      const result = await response.json();
+      if (result.success !== true && result.success !== 'true') throw new Error('Unconfirmed');
+    } catch {
+      if (request !== controller) return;
+      reset();
+      help('Envoi non confirmé. Vos informations restent saisies.');
+      const backup = document.createElement('a');
+      backup.href = 'https://docs.google.com/forms/d/e/1FAIpQLSeqFMvd91La74WGrBRJHltkENNbaRp8BEWCEacaDTITijeekg/viewform?hl=fr';
+      backup.textContent = 'Utiliser le formulaire de secours';
+      backup.target = '_blank';
+      backup.rel = 'noopener noreferrer';
+      status.append(document.createElement('br'), backup);
+      reveal();
+      return;
+    }
+    if (request !== controller) return;
+    clearTimeout(slow);
+    clearTimeout(timeout);
+    request = null;
+    button.hidden = true;
+    status.textContent = '✓ Merci ! Votre demande a bien été envoyée. Nous vous rappellerons.';
+    reveal();
+    const destination = next.origin === location.origin && next.pathname === '/merci.html'
+      ? next.pathname + next.search : '/merci.html';
+    for (const element of form.children) {
+      if (element !== status) element.hidden = true;
+    }
+    document.querySelector('.devis-rapide h1').textContent = 'Demande envoyée';
+    document.querySelector('.devis-rapide > p').hidden = true;
+    const home = document.createElement('a');
+    home.href = '/';
+    home.textContent = 'Retour à l’accueil';
+    status.append(document.createElement('br'), home);
+    reveal();
+    redirect = setTimeout(() => {
+      if (busy) location.replace(destination);
+    }, 1600);
+  });
+  window.addEventListener('pagehide', () => {
+    clearTimeout(redirect);
+    if (request) request.abort();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted || !busy) reset();
+  });
 })();
 </script>
 </div>
@@ -92,8 +338,8 @@
 </section>
 <details class="container conseils"><summary>Comment préparer la visite du couvreur ?</summary><div class="cards"><article class="card"><h3>Pour une peinture toiture</h3><p>Indiquez si la tôle est rouillée, si la peinture farine, la couleur souhaitée et si le toit a déjà été nettoyé récemment.</p></article><article class="card"><h3>Pour une fuite</h3><p>Si vous le souhaitez, précisez la pièce concernée et à quel moment la fuite apparaît, par exemple lors de fortes pluies.</p></article><article class="card"><h3>Pour une visite rapide</h3><p>Précisez la commune, le quartier, l'accès autour de la maison et les horaires possibles pour organiser le passage.</p></article></div></details></main>
 
-<div class="mobile-action-bar"><a href="tel:+262262077645" aria-label="Appeler le 02 62 07 76 45">Appeler · 02 62 07 76 45</a><a href="#devis">Devis gratuit</a></div>
-<footer><div class="container"><div class="footer-directory"><div><h2>MS Couverture La Réunion</h2><p>Toiture tôle, peinture, entretien et réparation à La Réunion.</p><a class="footer-phone" href="tel:+262262077645">02 62 07 76 45</a></div><nav aria-label="Services de toiture"><h2>Votre toiture</h2><a href="/peinture-toiture-tole-974.html">Peinture de toiture tôle</a><a href="/etancheite-toiture-974.html">Étanchéité</a><a href="/nettoyage-toiture-974.html">Nettoyage et entretien</a><a href="/reparation-fuite-toiture-974.html">Réparation de fuite</a><a href="/services.html">Tous les services</a></nav><nav aria-label="Informations et contact"><h2>Préparer les travaux</h2><a href="/zones.html">Communes et quartiers</a><a href="/realisations.html">Photos de réalisations</a><a href="/garantie-decennale-couvreur-974.html">Assurance décennale</a><a href="#devis">Contact et devis gratuit</a></nav></div><div class="footer-bottom"><div>© 2026 MS Couverture La Réunion</div><div>Basé à Saint-Gilles-les-Bains · Interventions sur toute La Réunion</div></div></div></footer>
+<div class="mobile-action-bar"><a href="tel:+262262077645" aria-label="Appeler le 02 62 07 76 45">Appeler · 02 62 07 76 45</a><a href="#demande-devis">Devis gratuit</a></div>
+<footer><div class="container"><div class="footer-directory"><div><h2>MS Couverture La Réunion</h2><p>Toiture tôle, peinture, entretien et réparation à La Réunion.</p><a class="footer-phone" href="tel:+262262077645">02 62 07 76 45</a></div><nav aria-label="Services de toiture"><h2>Votre toiture</h2><a href="/peinture-toiture-tole-974.html">Peinture de toiture tôle</a><a href="/etancheite-toiture-974.html">Étanchéité</a><a href="/nettoyage-toiture-974.html">Nettoyage et entretien</a><a href="/reparation-fuite-toiture-974.html">Réparation de fuite</a><a href="/services.html">Tous les services</a></nav><nav aria-label="Informations et contact"><h2>Préparer les travaux</h2><a href="/zones.html">Communes et quartiers</a><a href="/realisations.html">Photos de réalisations</a><a href="/garantie-decennale-couvreur-974.html">Assurance décennale</a><a href="#demande-devis">Contact et devis gratuit</a></nav></div><div class="footer-bottom"><div>© 2026 MS Couverture La Réunion</div><div>Basé à Saint-Gilles-les-Bains · Interventions sur toute La Réunion</div></div></div></footer>
 <script src="/ameliorations.js?v=20261012b" defer></script>
 </body>
 </html>
