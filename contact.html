@@ -89,7 +89,7 @@
 @media(max-width:560px){
  #demande-devis :is(input,textarea,select) {padding:10px;min-height:44px}
  #demande-devis label {gap:4px}
- .devis-lieu {grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+ .devis-lieu {grid-template-columns:minmax(0,1fr);gap:10px}
 }
 @media(max-width:359px){.devis-paire {grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -130,7 +130,33 @@
 </select></label>
 <div id="appel-urgent" role="status" hidden>Pour une urgence immédiate, privilégiez l’appel. <a href="tel:+262262077645">Appeler le 02 62 07 76 45</a></div>
 <div class="devis-paire devis-lieu">
-<label>Commune<input name="commune" placeholder="Ex. Saint-Paul" autocomplete="address-level2"></label>
+<label>Commune<select name="commune" autocomplete="address-level2">
+<option value="">Choisir une commune</option>
+<option>Bras-Panon</option>
+<option>Cilaos</option>
+<option>Entre-Deux</option>
+<option>L'Étang-Salé</option>
+<option>La Plaine-des-Palmistes</option>
+<option>La Possession</option>
+<option>Le Port</option>
+<option>Le Tampon</option>
+<option>Les Avirons</option>
+<option>Les Trois-Bassins</option>
+<option>Petite-Île</option>
+<option>Saint-André</option>
+<option>Saint-Benoît</option>
+<option>Saint-Denis</option>
+<option>Saint-Joseph</option>
+<option>Saint-Leu</option>
+<option>Saint-Louis</option>
+<option>Saint-Paul</option>
+<option>Saint-Philippe</option>
+<option>Saint-Pierre</option>
+<option>Sainte-Marie</option>
+<option>Sainte-Rose</option>
+<option>Sainte-Suzanne</option>
+<option>Salazie</option>
+</select></label>
 <label>Adresse e-mail<input type="email" name="email" autocomplete="email"></label>
 </div>
 <label>Message<textarea rows="2" name="message" placeholder="Ex. Une tôle bouge quand il y a du vent."></textarea></label>
@@ -149,6 +175,25 @@
   const service = form.elements.namedItem('besoin');
   if (previous === 'Resserrage de boulons') service.value = 'Vis ou boulons desserrés';
   if (previous === 'Étanchéité ou fuite') service.value = 'Fuite ou infiltration';
+  // Accepter aussi les anciennes URL qui indiquent un quartier.
+  document.addEventListener('DOMContentLoaded', () => {
+    const field = form.elements.namedItem('commune');
+    const raw = new URLSearchParams(location.search).get('commune');
+    if (!raw || field.value || raw.length > 150) return;
+    const key = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z]/g, '').replace(/^l(?=etang)|^(les|le|la)/, '');
+    const areas = {
+      'Saint-Paul': ['Saint-Gilles', 'Saint-Gilles-les-Bains', 'Saint-Gilles-les-Hauts',
+        'La Saline', 'La Saline-les-Bains', 'Ermitage-les-Bains', 'Hermitage-les-Bains',
+        'Boucan Canot', 'Plateau Caillou', 'Bois de Nèfles Saint-Paul', 'Le Guillaume'],
+      'Saint-Leu': ['Piton Saint-Leu', 'La Chaloupe Saint-Leu'],
+      "L'Étang-Salé": ['Étang-Salé-les-Bains', 'Étang-Salé-les-Hauts'],
+      'Saint-Louis': ['La Rivière Saint-Louis']
+    };
+    const match = [...field.options].find(option => option.value &&
+      [option.value, ...(areas[option.value] || [])].some(name => key(name) === key(raw)));
+    if (match) field.value = match.value;
+  });
   const urgency = document.getElementById('urgence');
   const phoneHint = document.getElementById('appel-urgent');
   function showPhone() {
